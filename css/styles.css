@@ -1,0 +1,507 @@
+/* ============================================
+   styles.css
+   Estilos que Tailwind no cubre directamente:
+   efectos custom, transiciones puntuales, etc.
+   ============================================ */
+
+/* ============================================
+   SISTEMA DE TEMA CLARO/OSCURO
+   Cada rol de color de Material Design 3 (los mismos nombres
+   que ya usás como clases de Tailwind: bg-surface, text-on-surface, etc.)
+   ahora vive en una variable CSS. El tema por defecto es OSCURO
+   (igual que el diseño original); agregando/quitando la clase
+   "dark" en <html> se cambia de tema (ver theme-toggle en nav.js).
+
+   Nota: los roles "fixed" (primary-fixed, on-primary-fixed, etc.)
+   NO cambian entre temas por definición de Material Design 3,
+   así que se dejaron como valores fijos directamente en el config
+   de Tailwind (no necesitan variable acá).
+
+   Los valores del tema CLARO son una aproximación propia (no venían
+   exportados junto con el esquema oscuro); si en algún momento tenés
+   el JSON original del Material Theme Builder con el esquema claro,
+   pasámelo y ajusto los valores exactos.
+   ============================================ */
+:root {
+  /* --- Tema CLARO (valores por defecto de :root) --- */
+  --color-background: 255 255 255;
+  --color-on-background: 31 27 19;
+  --color-surface: 255 255 255;
+  --color-on-surface: 31 27 19;
+  --color-surface-dim: 231 225 206;
+  --color-surface-bright: 255 255 255;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 243 239 228;
+  --color-surface-container: 235 228 210;
+  --color-surface-container-high: 226 216 190;
+  --color-surface-container-highest: 216 203 168;
+  --color-surface-variant: 230 223 200;
+  --color-on-surface-variant: 74 67 53;
+  --color-outline: 121 113 93;
+  --color-outline-variant: 210 199 172;
+  --color-inverse-surface: 43 43 42;
+  --color-inverse-on-surface: 244 238 223;
+  --color-inverse-primary: 255 225 109;
+  --color-primary: 112 93 0;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 255 215 0;
+  --color-on-primary-container: 58 48 0;
+  --color-secondary: 93 90 82;
+  --color-on-secondary: 255 255 255;
+  --color-secondary-container: 232 225 211;
+  --color-on-secondary-container: 58 55 48;
+  --color-tertiary: 92 92 92;
+  --color-on-tertiary: 255 255 255;
+  --color-tertiary-container: 227 225 224;
+  --color-on-tertiary-container: 61 61 61;
+  --color-error: 186 26 26;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 65 0 2;
+
+  /* Tinte usado en los overlays "de vidrio" (bg-chrome/X, border-chrome/X):
+     en claro son oscuros (sombra sutil), en oscuro son blancos (brillo sutil) */
+  --chrome-rgb: 0 0 0;
+}
+
+html.dark {
+  /* --- Tema OSCURO (el diseño original del sitio) --- */
+  --color-background: 19 19 19;
+  --color-on-background: 229 226 225;
+  --color-surface: 19 19 19;
+  --color-on-surface: 229 226 225;
+  --color-surface-dim: 19 19 19;
+  --color-surface-bright: 58 57 57;
+  --color-surface-container-lowest: 14 14 14;
+  --color-surface-container-low: 28 27 27;
+  --color-surface-container: 32 31 31;
+  --color-surface-container-high: 42 42 42;
+  --color-surface-container-highest: 53 53 52;
+  --color-surface-variant: 53 53 52;
+  --color-on-surface-variant: 208 198 171;
+  --color-outline: 153 144 119;
+  --color-outline-variant: 77 71 50;
+  --color-inverse-surface: 229 226 225;
+  --color-inverse-on-surface: 49 48 48;
+  --color-inverse-primary: 112 93 0;
+  --color-primary: 255 246 223;
+  --color-on-primary: 58 48 0;
+  --color-primary-container: 255 215 0;
+  --color-on-primary-container: 112 94 0;
+  --color-secondary: 200 198 197;
+  --color-on-secondary: 49 48 48;
+  --color-secondary-container: 71 71 70;
+  --color-on-secondary-container: 183 181 180;
+  --color-tertiary: 248 246 245;
+  --color-on-tertiary: 48 48 48;
+  --color-tertiary-container: 220 217 217;
+  --color-on-tertiary-container: 95 95 95;
+  --color-error: 255 180 171;
+  --color-on-error: 105 0 5;
+  --color-error-container: 147 0 10;
+  --color-on-error-container: 255 218 214;
+
+  --chrome-rgb: 255 255 255;
+}
+
+/* Transición suave entre temas para no hacer un cambio brusco */
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Scroll suave nativo como respaldo (además del JS en nav.js) */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Efecto "glow" dorado para el botón principal del hero.
+   Esta clase se usaba en el HTML pero nunca estaba definida. */
+.gold-glow {
+  box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 25px 4px rgba(255, 215, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Compensa el navbar fijo al hacer scroll hacia un ancla (#servicios, etc.) */
+section[id] {
+  scroll-margin-top: 5rem; /* misma altura que el navbar (h-20) */
+}
+
+/* Transición suave del navbar al aplicar sombra por scroll, y al
+   esconderse/reaparecer (ver nav.js) */
+nav {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* --- EFECTO 1: ANIMATED GRADIENT BORDER (Aura) (seccion comparativa tecnica) --- */
+
+.card-aura {
+  position: relative;
+  border-radius: 1rem; /* alineado con la clase rounded-2xl del HTML, antes decía 20px y competían */
+  background: rgb(var(--color-surface-container-low));
+  overflow: hidden;
+  /* Importante: para que el JS sepa dónde está el ratón en la card */
+  --mouse-x: 0px;
+  --mouse-y: 0px;
+}
+
+.card-aura::before {
+  content: "";
+  position: absolute;
+  /* Un poco más grande para el desborde y la rotación */
+  inset: -200%; 
+  /* Tu degradado original con un ajuste de transparencia para la card entera */
+  background: conic-gradient(
+    transparent,
+    transparent,
+    rgba(255, 215, 0, 0.6), /* Dorado original, un poco más suave */
+    rgba(255, 255, 255, 0.7), /* Blanco original, un poco más suave */
+    rgba(255, 215, 0, 0.6),
+    transparent
+  );
+  animation: spin 4s linear infinite;
+  z-index: 1; /* Por encima del fondo */
+}
+
+/* El fondo interno de la card que "corta" el aura para crear el borde */
+.card-aura::after {
+  content: "";
+  position: absolute;
+  /* Deja un borde de 2px visible del aura */
+  inset: 2px;
+  border-radius: calc(1rem - 2px);
+  background: rgb(var(--color-surface-container-low)); /* Tu fondo oscuro original */
+  z-index: 2; /* Por encima del aura */
+}
+
+/* --- EFECTO 2: SPOTLIGHT HOVER EFFECT (Foco de Luz) --- */
+
+/* Creamos un contenedor interno para el Spotlight para que se superponga */
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0; /* Oculto por defecto */
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* No interfiere con clics */
+  z-index: 3; /* Por encima del aura y del fondo interno */
+  
+  /* El foco de luz dorado y radial */
+  background: radial-gradient(
+    /* Un círculo más grande para un foco suave */
+    600px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 215, 0, 0.25), /* Dorado suave */
+    transparent 40%
+  );
+}
+
+/* Mostramos el foco solo cuando pasamos el cursor sobre la card */
+.card-aura:hover .spotlight-overlay {
+  opacity: 1;
+}
+
+/* --- Aseguramos el contenido y la animación --- */
+
+/* El contenido real de la card (iconos, texto, barra de progreso) */
+.card-aura > *:not(.spotlight-overlay) {
+  position: relative;
+  z-index: 4; /* El contenido siempre arriba */
+}
+
+/* Tu animación original */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+/* --- BORDER BEAM EFFECT ---
+   Nota: usa offset-path, que no tiene soporte en Safari (desktop/iOS).
+   En esos navegadores la card se ve bien pero sin el punto de luz animado
+   recorriendo el borde (degradación silenciosa, no rompe nada). */
+.border-beam-card {
+  position: relative;
+  border-radius: 0.75rem; /* rounded-xl */
+  background: rgb(var(--color-surface-container-low));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Borde sutil base */
+}
+
+/* El haz de luz viajero */
+.border-beam-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(
+    circle, 
+    rgba(255, 215, 0, 1) 0%, 
+    rgba(255, 215, 0, 0.5) 40%, 
+    transparent 70%
+  );
+  /* Sigue el perímetro exacto del contenedor con sus bordes redondeados */
+  offset-path: rect(0% 100% 100% 0% round 0.75rem);
+  animation: border-beam-spin 5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Máscara interna para dejar solo el borde de 1.5px visible */
+.border-beam-card::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: rgb(var(--color-surface-container-low));
+  border-radius: calc(0.75rem - 1.5px);
+  z-index: 2;
+  transition: background-color 0.3s ease;
+}
+
+/* Al pasar el mouse, suavizamos ligeramente el fondo como tenías con hover */
+.border-beam-card:hover::after {
+  background: rgb(var(--color-surface-container));
+}
+
+/* Aseguramos que el contenido quede por encima de la luz y la máscara */
+.border-beam-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Animación del recorrido */
+@keyframes border-beam-spin {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Opcional: Desfasar el inicio de la animación en cada card para que no vayan sincronizadas */
+.border-beam-card:nth-child(2)::before {
+  animation-delay: -1.6s;
+}
+
+.border-beam-card:nth-child(3)::before {
+  animation-delay: -3.3s;
+}
+
+
+/* --- FORM BORDER GLOW --- */
+.form-border-glow {
+  position: relative;
+  border-radius: 0.5rem; /* rounded-lg */
+  background-color: rgb(var(--color-surface-container-low)); /* Themeable: ver variables al inicio del archivo */
+  overflow: hidden;
+}
+
+/* El pseudo-elemento que crea el resplandor en el borde */
+.form-border-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px; /* Grosor del borde */
+  
+  /* Gradiente radial centrado en el puntero */
+  background: radial-gradient(
+    350px circle at var(--x, 50%) var(--y, 50%),
+    rgba(255, 215, 0, 0.85), /* Dorado intenso al centro */
+    rgba(255, 215, 0, 0.2) 40%,
+    transparent 80%
+  );
+  
+  /* Máscara para que el brillo solo se aplique en el borde externo */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+          
+  pointer-events: none;
+  opacity: 0.2; /* Suave por defecto */
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Al estar en hover o cuando un input esté en foco, el borde brilla */
+.form-border-glow:hover::before,
+.form-border-glow:focus-within::before {
+  opacity: 1;
+}
+
+/* Asegura que el formulario y su contenido queden por encima de la luz */
+.form-border-glow > * {
+  position: relative;
+  z-index: 2;
+}
+
+
+/*SECCION CONTACTO CARDS */
+/* Mismo tono oscuro (#1a1a1a) que las cards de Beneficios Certificados */
+.border-beam-card-2xl {
+  position: relative;
+  border-radius: 1rem; /* rounded-2xl */
+  background: rgb(var(--color-surface-container-low));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.border-beam-card-2xl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(
+    circle, 
+    rgba(255, 215, 0, 1) 0%, 
+    rgba(255, 215, 0, 0.5) 40%, 
+    transparent 70%
+  );
+  offset-path: rect(0% 100% 100% 0% round 1rem);
+  animation: border-beam-spin 5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Máscara interna con fondo #1a1a1a */
+.border-beam-card-2xl::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  background: rgb(var(--color-surface-container-low)); /* <--- Mismo color de las cards de beneficios */
+  border-radius: calc(1rem - 1.5px);
+  z-index: 2;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover exacto al de las otras tarjetas */
+.border-beam-card-2xl:hover::after {
+  background: rgb(var(--color-surface-container));
+}
+
+.border-beam-card-2xl > * {
+  position: relative;
+  z-index: 3;
+}
+
+.border-beam-card-2xl:nth-child(2)::before {
+  animation-delay: -1.6s;
+}
+
+.border-beam-card-2xl:nth-child(3)::before {
+  animation-delay: -3.3s;
+}
+
+
+/* --- CTA ANIMATED GRADIENT BACKGROUND (OPTIMIZADO) --- */
+.cta-animated-bg {
+  background: linear-gradient(
+    135deg, 
+    #FFD601 0%, 
+    #ff9100 35%, 
+    #FFC400 70%, 
+    #FFD601 100%
+  );
+  background-size: 250% 250%;
+  /* 8s hace la transición elegante sin marear al usuario */
+  animation: cta-gradient-shift 8s ease-in-out infinite;
+  will-change: background-position;
+  box-shadow: 0 12px 35px -10px rgba(255, 167, 0, 0.35);
+}
+
+@keyframes cta-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+
+
+/* ============================================
+   View Transitions: Lightbox Galería
+   ============================================ */
+
+#lightbox-img {
+  view-transition-name: gallery-hero;
+}
+
+/* 1. Mantenemos las capturas vieja y nueva alineadas al mismo encuadre sin estirar */
+::view-transition-old(gallery-hero),
+::view-transition-new(gallery-hero) {
+  object-fit: cover;
+  object-position: center;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+}
+
+/* 2. Suavizado de contenedor durante el trayecto de la animación */
+::view-transition-group(gallery-hero) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+/* 3. Transición limpia de desvanecido cruzado entre capturas */
+::view-transition-new(gallery-hero) {
+  animation: 0.3s ease-out both fade-in;
+}
+
+::view-transition-old(gallery-hero) {
+  animation: 0.3s ease-out both fade-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Evita que el fondo/overlay participe en la View Transition durante el cambio de slides */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+
+
+/* Oculta inicialmente los elementos animados para evitar saltos visually */
+.hero-anim,
+.beneficios-anim,
+.nosotros-anim,
+.gallery-item,
+.bento-bar {
+  will-change: transform, opacity;
+}
+
+
+
+

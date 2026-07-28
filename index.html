@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta name="description"
+  content="Expertos en inyección electrónica y sistemas de Gas Natural Comprimido (GNC). Ofrecemos recargas de climatización, diagnóstico y servicios técnicos">
+<link rel="icon" href="assets/img/gnc.ico">
+
+<title>• Taller GNC CHINGOLO - Instalación, Service, Oblea | Lanús •</title>
+
+<!-- Aplica el tema guardado ANTES del primer render, para evitar el "flash" del tema incorrecto.
+     Por defecto se mantiene OSCURO (el diseño original) si el usuario nunca tocó el toggle. -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<!-- Tailwind v3 (CDN) - NO cambiar a @tailwindcss/browser@4, la config de abajo no es compatible con v4 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries" ></script>
+<script id="tailwind-config">
+
+
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "rgb(var(--color-on-surface-variant) / <alpha-value>)",
+                        "error": "rgb(var(--color-error) / <alpha-value>)",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary-container": "rgb(var(--color-on-secondary-container) / <alpha-value>)",
+                        "primary-container": "rgb(var(--color-primary-container) / <alpha-value>)",
+                        "outline": "rgb(var(--color-outline) / <alpha-value>)",
+                        "surface-dim": "rgb(var(--color-surface-dim) / <alpha-value>)",
+                        "tertiary-fixed": "#e4e2e1",
+                        "surface-container-lowest": "rgb(var(--color-surface-container-lowest) / <alpha-value>)",
+                        "on-error-container": "rgb(var(--color-on-error-container) / <alpha-value>)",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "background": "rgb(var(--color-background) / <alpha-value>)",
+                        "on-error": "rgb(var(--color-on-error) / <alpha-value>)",
+                        "primary-fixed-dim": "#e9c400",
+                        "error-container": "rgb(var(--color-error-container) / <alpha-value>)",
+                        "surface-container": "rgb(var(--color-surface-container) / <alpha-value>)",
+                        "surface-container-highest": "rgb(var(--color-surface-container-highest) / <alpha-value>)",
+                        "on-surface": "rgb(var(--color-on-surface) / <alpha-value>)",
+                        "secondary-container": "rgb(var(--color-secondary-container) / <alpha-value>)",
+                        "inverse-primary": "rgb(var(--color-inverse-primary) / <alpha-value>)",
+                        "surface-container-low": "rgb(var(--color-surface-container-low) / <alpha-value>)",
+                        "on-primary-container": "rgb(var(--color-on-primary-container) / <alpha-value>)",
+                        "inverse-surface": "rgb(var(--color-inverse-surface) / <alpha-value>)",
+                        "primary-fixed": "#ffe16d",
+                        "surface-tint": "#e9c400",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-high": "rgb(var(--color-surface-container-high) / <alpha-value>)",
+                        "on-background": "rgb(var(--color-on-background) / <alpha-value>)",
+                        "on-tertiary": "rgb(var(--color-on-tertiary) / <alpha-value>)",
+                        "outline-variant": "rgb(var(--color-outline-variant) / <alpha-value>)",
+                        "secondary": "rgb(var(--color-secondary) / <alpha-value>)",
+                        "on-primary-fixed-variant": "#544600",
+                        "inverse-on-surface": "rgb(var(--color-inverse-on-surface) / <alpha-value>)",
+                        "on-secondary": "rgb(var(--color-on-secondary) / <alpha-value>)",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary": "rgb(var(--color-tertiary) / <alpha-value>)",
+                        "on-tertiary-container": "rgb(var(--color-on-tertiary-container) / <alpha-value>)",
+                        "surface-bright": "rgb(var(--color-surface-bright) / <alpha-value>)",
+                        "primary": "rgb(var(--color-primary) / <alpha-value>)",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface": "rgb(var(--color-surface) / <alpha-value>)",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-primary": "rgb(var(--color-on-primary) / <alpha-value>)",
+                        "tertiary-container": "rgb(var(--color-tertiary-container) / <alpha-value>)",
+                        "surface-variant": "rgb(var(--color-surface-variant) / <alpha-value>)",
+                        "on-primary-fixed": "#221b00",
+                        "chrome": "rgb(var(--chrome-rgb) / <alpha-value>)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0.2px", "fontWeight": "400"}],
+                        "body-xs": ["11px", {"lineHeight": "16px", "letterSpacing": "0.15px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "title-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "title-base": ["15px", {"lineHeight": "20px", "letterSpacing": "0.5px", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-sm": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "headline-xs": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    } catch (_e) {}
+
+</script>
+
+<!-- Carga GSAP desde CDN en tu HTML -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+<link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body class="selection:bg-primary-container selection:text-on-primary-container bg-background  md:pb-0">
+
+<!-- Navbar: se oculta al bajar y reaparece al subir (ver nav.js) -->
+<nav id="main-nav" class="fixed top-0 w-full z-50 bg-background/70 border-b border-chrome/5 transition-all duration-300 ease-in-out">
+  
+  <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+    
+    <a href="#inicio" class="inline-flex items-center tracking-wider group cursor-pointer">
+      <span class="bg-amber-400 text-black font-title-base text-title-base font-extrabold px-3.5 py-1.5 rounded-md shadow-[0_0_12px_rgba(255,214,1,0.4)] group-hover:bg-amber-300 group-hover:scale-105 transition-all duration-300">
+        GNC CHINGOLO
+      </span>
+    </a>
+
+    <!-- MENÚ DE NAVEGACIÓN PC: Floating Pill Links -->
+    <div class="hidden md:flex gap-xs items-center bg-chrome/[0.03] p-1.5 rounded-full border border-chrome/10 ">
+      <a class="nav-pill-item font-label-lg text-label-lg px-4 py-1.5 rounded-full text-amber-400 bg-amber-400/10 font-bold transition-all duration-300" href="#inicio">Inicio</a>
+      <a class="nav-pill-item font-label-lg text-label-lg px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300" href="#servicios">Servicios</a>
+      <a class="nav-pill-item font-label-lg text-label-lg px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300" href="#galeria">Galería</a>
+      <a class="nav-pill-item font-label-lg text-label-lg px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300" href="#ahorros">Ahorros</a>
+      <a class="nav-pill-item font-label-lg text-label-lg px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300" href="#contacto">Contacto</a>
+    </div>
+
+    <!-- BOTÓN COTIZAR + TOGGLE DE TEMA -->
+    <div class="flex items-center gap-sm md:gap-md">
+
+      <!-- Toggle Claro/Oscuro -->
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Cambiar entre modo claro y oscuro"
+        aria-pressed="true"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-chrome/[0.05] border border-chrome/10 text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300 cursor-pointer shrink-0"
+      >
+        <span id="theme-toggle-icon" class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+      </button>
+
+      <a href="https://wa.me/5491154752554?text=%C2%A1Hola!%20Quisiera%20cotizar%20la%20instalaci%C3%B3n%20de%20un%20equipo%20de%20GNC%20para%20mi%20veh%C3%ADculo.%20%C2%BFQu%C3%A9%20opciones%20y%20precios%20tienen%20disponibles%3F" rel="noopener noreferrer" target="_blank" class="relative group inline-flex items-center justify-center">
+        <!-- Glow pulsante detrás -->
+        <span class="absolute inset-0 rounded-full bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+        <button class="relative bg-primary-container text-on-primary-fixed px-lg md:px-xl py-2 rounded-full font-label-lg text-label-lg font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-amber-500/20 cursor-pointer">
+          Cotizar
+        </button>
+      </a>
+
+    </div>
+
+  </div>
+</nav>
+
+<main class="pt-20">
+
+    <!-- Hero Section -->
+  <section class="relative overflow-hidden min-h-[90vh] flex flex-col justify-center items-center pt-32 pb-20 text-center" id="inicio">
+    
+    <!-- Imagen de fondo -->
+    <img 
+      id="hero-bg"
+      alt="Estación de GNC moderna" 
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-85" 
+      src="./assets/img/hero.jpg" 
+    />
+    
+      <div class="absolute inset-0 bg-black/50 backdrop-brightness-90"></div>
+
+      <!-- CAPA 2: Transición fluida al fondo de la página (Soporta Tema Claro y Oscuro) -->
+      <div class="absolute inset-0 bg-gradient-to-t from-[rgb(var(--color-background))] via-[rgb(var(--color-background)/0.1)] via-0% to-transparent"></div>
+
+    <!-- Contenedor relativo -->
+    <div class="relative z-10 max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop w-full flex flex-col items-center">
+      
+      <!-- Badge indicador -->
+      <div class="hero-anim inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-amber-400/30 backdrop-blur-md mb-md shadow-[0_0_15px_rgba(255,214,1,0.15)]">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span class="font-label-lg text-label-lg font-bold text-amber-300">
+          Tecnología Italiana de 5ta Generación
+        </span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="hero-anim font-display-lg text-display-lg leading-tight mb-md text-white font-extrabold max-w-3xl drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)]">
+        Maximizá tu ahorro con <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,214,1,0.3)]">GNC de alta tecnología</span>
+      </h1>
+
+      <!-- Párrafo -->
+      <p class="hero-anim font-body-lg text-body-lg text-white/80 mb-xl max-w-2xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+        Conversión de alta precisión bajo estándares de alto rendimiento. Calidad de fábrica y la máxima autonomía para tu vehículo.
+      </p>
+
+      <!-- Botones de Acción (Se quitó el mb-16 para no romper la simetría) -->
+      <div class="hero-anim flex flex-wrap items-center justify-center gap-md">
+        <a href="https://wa.me/5491154752554?text=%C2%A1Hola!%20Quisiera%20cotizar%20la%20instalaci%C3%B3n%20de%20un%20equipo%20de%20GNC%20para%20mi%20veh%C3%ADculo.%20%C2%BFQu%C3%A9%20opciones%20y%20precios%20tienen%20disponibles%3F" rel="noopener noreferrer" target="_blank" class="group relative inline-flex items-center justify-center bg-amber-400 text-black px-xl py-md rounded-xl font-title-md text-title-md font-bold overflow-hidden cursor-pointer transition-all duration-300 hover:bg-amber-300 hover:scale-105 shadow-[0_0_20px_rgba(255,214,1,0.25)] hover:shadow-[0_0_30px_rgba(255,214,1,0.4)]">
+          <span class="relative z-10 flex items-center gap-2">
+            Cotizá tu equipo
+            <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+          </span>
+        </a>
+
+        <a href="#servicios" class="inline-flex items-center gap-2 px-xl py-md rounded-xl font-title-md text-title-md font-medium text-white bg-black/50 border border-white/20 backdrop-blur-md hover:bg-white/10 hover:border-white/30 transition-all duration-300">
+          Ver Servicios
+        </a>
+      </div>
+
+    </div>
+
+
+  </section>
+
+    <!-- Beneficios (Bento Style) -->
+  <section class="py-xl px-margin-desktop bg-surface-container-lowest" id="ahorros-prev">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Encabezado (Añadida clase beneficios-anim) -->
+      <div class="beneficios-anim text-center mb-xl">
+        <h2 class="font-headline-lg text-headline-lg mb-sm text-on-surface">Beneficios Certificados</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Tecnología automotriz diseñada para el máximo rendimiento</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        
+        <!-- Card 1: Ahorro (Añadida clase beneficios-anim) -->
+        <div class="beneficios-anim border-beam-card p-lg group">
+          <div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary-container" style="font-size: 32px;">savings</span>
+          </div>
+          <h3 class="font-title-lg text-title-lg mb-xs text-on-surface">Ahorro</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">Hasta un 70% menos en combustible comparado con nafta premium.</p>
+        </div>
+
+        <!-- Card 2: Tecnología (Añadida clase beneficios-anim) -->
+        <div class="beneficios-anim border-beam-card p-lg group">
+          <div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary-container" style="font-size: 32px;">memory</span>
+          </div>
+          <h3 class="font-title-lg text-title-lg mb-xs text-on-surface">Tecnología</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">Equipos de última generación con electrónica de precisión italiana.</p>
+        </div>
+
+        <!-- Card 3: Instalación (Añadida clase beneficios-anim) -->
+        <div class="beneficios-anim border-beam-card p-lg group">
+          <div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary-container" style="font-size: 32px;">schedule</span>
+          </div>
+          <h3 class="font-title-lg text-title-lg mb-xs text-on-surface">Instalación</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">Máxima eficiencia con calibración electrónica inteligente.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- Sobre Nosotros -->
+  <section class="py-xl px-margin-mobile md:px-margin-desktop relative overflow-hidden" id="nosotros">
+    
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-xl items-center">
+      
+      <!-- CONTENEDOR DE IMAGEN INTERACTIVA -->
+      <div class="flex-1 w-full order-2 md:order-1 relative group" id="nosotros-img-col">
+        
+        <!-- Halo de luz dorada ambiental -->
+        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-amber-400/20 to-amber-600/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+        <!-- Marco de la imagen -->
+        <div class="relative rounded-3xl overflow-hidden aspect-video shadow-2xl border border-chrome/10 bg-surface-container-lowest">
+          <img 
+            alt="Taller especializado GNC Chingolo" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            src="./assets/img/nosotros.jpg" 
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Tarjeta Flotante HUD (+30 Años) -->
+        <div class="absolute -bottom-5 -right-2 sm:right-6 z-10 flex items-center gap-md p-4 rounded-2xl bg-black/70 border border-white/15 backdrop-blur-xl shadow-2xl" id="nosotros-badge">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(255,214,1,0.2)]">
+            <span class="material-symbols-outlined" style="font-size: 28px;">history_edu</span>
+          </div>
+          <div>
+            <span class="font-headline-md text-headline-md font-extrabold text-white block leading-tight">
+              +<span id="contador-anos">0</span> Años
+            </span>
+            <span class="font-body-sm text-body-sm text-amber-300/90 font-medium">Liderando el rubro</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CONTENIDO TEXTUAL (Lado Derecho) -->
+  <div class="flex-1 order-1 md:order-2 space-y-md" id="nosotros-text-col">
+    
+    <!-- Badge indicador -->
+    <div class="nosotros-anim inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chrome/[0.05] border border-amber-400/30 backdrop-blur-md shadow-[0_0_12px_rgba(255,214,1,0.1)]">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+      <span class="font-label-lg text-label-lg font-bold text-amber-300">
+        Nuestra Trayectoria
+      </span>
+    </div>
+
+    <!-- Título Principal -->
+    <h2 class="nosotros-anim font-headline-lg text-headline-lg leading-tight text-on-surface font-extrabold">
+      Expertos en soluciones de <span class="bg-gradient-to-r from-on-surface via-amber-200 to-amber-400 bg-clip-text text-transparent">Gas Natural Comprimido</span>
+    </h2>
+
+    <!-- Párrafo descriptivo -->
+    <p class="nosotros-anim font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+      Con más de tres décadas impulsando la transición hacia combustibles eficientes y ecológicos, combinamos diagnóstico de última generación junto con asesoramiento a medida para integrar la mejor tecnología GNC a tu vehículo.
+    </p>
+
+    <!-- Lista Interactiva de Puntos Fuertes -->
+    <ul class="space-y-sm">
+      
+      <!-- Ítem 1 (Asegúrate de que tenga la clase nosotros-anim) -->
+      <li class="nosotros-anim flex items-center gap-md p-3 rounded-xl bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/20 hover:bg-chrome/[0.06] hover:-translate-y-1 hover:shadow-[0_10px_28px_-10px_rgba(255,214,1,0.4)] transition-[transform,border-color,background-color,box-shadow] duration-300 group/item cursor-default">
+        <div class="w-8 h-8 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center shrink-0 group-hover/item:bg-amber-400 group-hover/item:text-black transition-colors">
+          <span class="material-symbols-outlined" style="font-size: 20px;">verified</span>
+        </div>
+        <span class="font-body-md text-body-md font-medium text-on-surface">Personal certificado por entes reguladores</span>
+      </li>
+
+      <!-- Ítem 2 -->
+      <li class="nosotros-anim flex items-center gap-md p-3 rounded-xl bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/20 hover:bg-chrome/[0.06] hover:-translate-y-1 hover:shadow-[0_10px_28px_-10px_rgba(255,214,1,0.4)] transition-[transform,border-color,background-color,box-shadow] duration-300 group/item cursor-default">
+        <div class="w-8 h-8 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center shrink-0 group-hover/item:bg-amber-400 group-hover/item:text-black transition-colors">
+          <span class="material-symbols-outlined" style="font-size: 20px;">precision_manufacturing</span>
+        </div>
+        <span class="font-body-md text-body-md font-medium text-on-surface">Repuestos originales e insumos de 1° nivel</span>
+      </li>
+
+      <!-- Ítem 3 -->
+      <li class="nosotros-anim flex items-center gap-md p-3 rounded-xl bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/20 hover:bg-chrome/[0.06] hover:-translate-y-1 hover:shadow-[0_10px_28px_-10px_rgba(255,214,1,0.4)] transition-[transform,border-color,background-color,box-shadow] duration-300 group/item cursor-default">
+        <div class="w-8 h-8 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center shrink-0 group-hover/item:bg-amber-400 group-hover/item:text-black transition-colors">
+          <span class="material-symbols-outlined" style="font-size: 20px;">memory</span>
+        </div>
+        <span class="font-body-md text-body-md font-medium text-on-surface">Diagnóstico computarizado preventivo</span>
+      </li>
+
+    </ul>
+
+  </div>
+
+    </div>
+  </section>
+  
+  <!-- SERVICIOS: Bento Grid Interactivo & Dark Tech -->
+    <section class="py-xl px-margin-mobile md:px-margin-desktop relative overflow-hidden bg-surface-container-lowest" id="servicios">
+      
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Header de Sección con Badge -->
+        <div class="text-center mb-20 flex flex-col items-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chrome/[0.05] border border-amber-400/30 backdrop-blur-md mb-md shadow-[0_0_12px_rgba(255,214,1,0.1)]">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="font-label-lg text-label-lg font-bold text-amber-300">
+              Servicios Especializados
+            </span>
+          </div>
+          <h2 class="font-headline-lg text-headline-lg mb-sm text-on-surface font-extrabold">Soluciones Integrales de Alta Ingeniería</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-lg">Calibración, mantenimiento y diagnóstico de precisión para tu tranquilidad.</p>
+        </div>
+
+        <div class="flex flex-col gap-24">
+
+          <!-- ==================== BLOQUE 1: INYECCIÓN ==================== -->
+          <div class="space-y-gutter">
+            
+            <!-- Row Principal: Foto + Card Hero Inyección -->
+            <div class="flex flex-col md:flex-row gap-gutter items-stretch">
+              
+              <!-- Imagen de Inyección con Overlay, Glow ambiental y Badge Flotante -->
+              <div class="md:w-[65%] h-[350px] md:h-[420px] relative group">
+                <!-- Halo de luz dorada (Glow) por fuera del marco -->
+                <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-amber-400/20 to-amber-600/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
+
+                <!-- Contenedor interno que encapsula el bordes redondeados y el zoom -->
+                <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-chrome/10 bg-surface-container-lowest z-10">
+                  <img 
+                    alt="Inyección GNC" 
+                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
+                    src="./assets/img/inyeccion.jpg" 
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  
+                  <!-- Badge flotante en foto -->
+                  <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 backdrop-blur-md text-xs font-bold text-white shadow-lg">
+                    <span class="material-symbols-outlined text-amber-400" style="font-size: 18px;">tune</span>
+                    <span>Calibración Electrónica Digital</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Contenido Inyección -->
+              <div class="md:w-[35%] rounded-2xl p-xl flex flex-col justify-center bg-chrome/[0.03] border border-chrome/10 backdrop-blur-xl shadow-xl hover:border-amber-400/40   group">
+                <div class="w-12 h-12 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:bg-amber-400 group-hover:text-black transition-colors">
+                  <span class="material-symbols-outlined" style="font-size: 28px;">speed</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-extrabold text-on-surface mb-md">Inyección GNC</h3>
+                <p class="font-body-md text-on-surface-variant mb-lg leading-relaxed">Mejoramos el funcionamiento de tu motor, recuperando su fuerza y equilibrando el consumo.</p>
+                
+                <ul class="space-y-sm">
+                  <li class="flex items-center gap-md text-on-surface font-medium">
+                    <span class="material-symbols-outlined text-amber-400" style="font-size: 20px;">check_circle</span>
+                    <span class="font-body-md text-body-md">Equipos de 5ta Generación</span>
+                  </li>
+                  <li class="flex items-center gap-md text-on-surface font-medium">
+                    <span class="material-symbols-outlined text-amber-400" style="font-size: 20px;">check_circle</span>
+                    <span class="font-body-md text-body-md">Mantenimiento preventivo</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+
+            <!-- Sub-cards Inyección (Bento Grid - Tamaño idéntico a Refrigeración) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+              
+              <div class="rounded-2xl p-lg bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/30 hover:bg-chrome/[0.05] hover:-translate-y-1.5   group shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">ev_station</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md font-bold text-on-surface mb-xs">Instalación</h4>
+                  <p class="font-body-md text-on-surface-variant leading-relaxed">Carga externa, calibración digital y optimización de consumo.</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-lg bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/30 hover:bg-chrome/[0.05] hover:-translate-y-1.5   group shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">build</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md font-bold text-on-surface mb-xs">Mantenimiento</h4>
+                  <p class="font-body-md text-on-surface-variant leading-relaxed">Regulación, cambio de filtros, ultrasonido y escaneo en tiempo real.</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-lg bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/30 hover:bg-chrome/[0.05] hover:-translate-y-1.5   group shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-md">
+                    <div class="w-10 h-10 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <span class="material-symbols-outlined" style="font-size: 24px;">verified</span>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-label-sm font-bold shadow-[0_0_10px_rgba(255,214,1,0.15)]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                      Incluye Oblea Oficial
+                    </span>
+                  </div>
+                  <h4 class="font-title-md text-title-md font-bold text-on-surface mb-xs">Prueba Hidráulica</h4>
+                  <p class="font-body-md text-on-surface-variant leading-relaxed">Inspección técnica y prueba de cilindros bajo norma.</p>
+                </div>
+              </div>
+
+            </div>
+
+
+          </div>
+
+          <!-- ==================== BLOQUE 2: REFRIGERACIÓN ==================== -->
+          <div class="space-y-gutter">
+            
+            <!-- Row Principal: Card Hero + Foto Refrigeración -->
+            <div class="flex flex-col md:flex-row gap-gutter items-stretch">
+              
+              <!-- Card Contenido Refrigeración -->
+              <div class="md:w-[55%] rounded-2xl p-xl flex flex-col justify-center bg-chrome/[0.03] border border-chrome/10 backdrop-blur-xl shadow-xl hover:border-amber-400/40   group order-2 md:order-1">
+                <div class="w-12 h-12 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:bg-amber-400 group-hover:text-black transition-colors">
+                  <span class="material-symbols-outlined" style="font-size: 28px;">ac_unit</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-extrabold text-on-surface mb-md">Refrigeración Automotriz</h3>
+                <p class="font-body-md text-on-surface-variant mb-lg leading-relaxed">Control térmico absoluto para garantizar la vida útil de cada componente del motor.</p>
+                
+                <ul class="space-y-sm">
+                  <li class="flex items-center gap-md text-on-surface font-medium">
+                    <span class="material-symbols-outlined text-amber-400" style="font-size: 20px;">check_circle</span>
+                    <span class="font-body-md text-body-md">Limpieza profunda de radiadores</span>
+                  </li>
+                  <li class="flex items-center gap-md text-on-surface font-medium">
+                    <span class="material-symbols-outlined text-amber-400" style="font-size: 20px;">check_circle</span>
+                    <span class="font-body-md text-body-md">Carga de aire con fluidos ecológicos </span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Imagen de Refrigeración con Glow y Zoom -->
+              <div class="md:w-[45%] h-[350px] md:h-[420px] relative group order-1 md:order-2">
+                <!-- Halo de luz dorada (Glow) por fuera del marco -->
+                <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-amber-400/20 to-amber-600/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
+
+                <!-- Contenedor interno con overflow-hidden -->
+                <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-chrome/10 bg-surface-container-lowest z-10">
+                  <img 
+                    alt="Refrigeración Automotriz" 
+                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
+                    src="./assets/img/refrigeracion.jpg" 
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  
+                  <!-- Badge flotante en foto -->
+                  <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 backdrop-blur-md text-xs font-bold text-white shadow-lg">
+                    <span class="material-symbols-outlined text-amber-400" style="font-size: 18px;">thermostat</span>
+                    <span>Confort & Rendimiento Térmico</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Sub-cards Refrigeración (Bento Grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+              
+              <div class="rounded-2xl p-lg bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/30 hover:bg-chrome/[0.05] hover:-translate-y-1.5   group shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">mode_fan</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md font-bold text-on-surface mb-xs">Carga y Vacío</h4>
+                  <p class="font-body-md text-on-surface-variant leading-relaxed">Servicio profesional de carga de gas refrigerante y prueba de estanqueidad.</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-lg bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/30 hover:bg-chrome/[0.05] hover:-translate-y-1.5   group shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">home_repair_service</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md font-bold text-on-surface mb-xs">Reparaciones</h4>
+                  <p class="font-body-md text-on-surface-variant leading-relaxed">Solución de fugas, cambio de mangueras y reparación de compresores.</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-lg bg-chrome/[0.02] border border-chrome/5 hover:border-amber-400/30 hover:bg-chrome/[0.05] hover:-translate-y-1.5   group shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">troubleshoot</span>
+                  </div>
+                  <h4 class="font-title-md text-title-md font-bold text-on-surface mb-xs">Diagnóstico</h4>
+                  <p class="font-body-md text-on-surface-variant leading-relaxed">Detección electrónica de fallas y control de rendimiento del climatizador.</p>
+                </div>
+              </div>
+
+            </div>
+
+
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA Y LIGHTBOX DINÁMICO -->
+  <section class="py-xl px-margin-mobile md:px-margin-desktop relative overflow-hidden" id="galeria">
+    
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Header de Sección -->
+      <div class="text-center mb-16 flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chrome/[0.05] border border-amber-400/30 backdrop-blur-md mb-md shadow-[0_0_12px_rgba(255,214,1,0.1)]">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="font-label-lg text-label-lg font-bold text-amber-300">
+            Proyectos Realizados
+          </span>
+        </div>
+        <h2 class="font-headline-lg text-headline-lg mb-sm text-on-surface font-extrabold">Galería de Trabajos</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-lg">Instalaciones, calibraciones y mantenimientos de alta precisión en nuestro taller.</p>
+      </div>
+
+      <!-- Grilla de Galería -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter auto-rows-[240px]">
+        
+        <!-- Card 1 (Destacada) -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] sm:col-span-2 sm:row-span-2 shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img1.jpg"
+          data-category="Inyección GNC"
+          data-title="Montaje de Cilindro 60LTS"
+          data-description="Máxima autonomía optimizada para viajes largos.">
+          <img src="./assets/img/galeria/img1.jpg" alt="Instalación de Equipo de 5ta Gen" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-lg">
+            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-2 backdrop-blur-md">Inyección GNC</span>
+              <h3 class="font-title-md text-title-md text-white font-bold mb-1">Montaje de Cilindro 60LTS</h3>
+              <p class="text-xs text-amber-300 line-clamp-1">Máxima autonomía optimizada para viajes largos</p>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
+            <span class="material-symbols-outlined" style="font-size: 20px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 2 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img2.jpg"
+          data-category="Diagnóstico"
+          data-title="Scanner Electrónico">
+          <img src="./assets/img/galeria/img2.jpg" alt="Diagnóstico Computarizado" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Diagnóstico</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Scanner Electrónico</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 3 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img3.jpg"
+          data-category="Mantenimiento"
+          data-title="Prueba Hidráulica">
+          <img src="./assets/img/galeria/img3.jpg" alt="Prueba Hidráulica" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Mantenimiento</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Prueba Hidráulica</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 4 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img4.jpg"
+          data-category="Inyección GNC"
+          data-title="Instalación Bajo Chasis">
+          <img src="./assets/img/galeria/img4.jpg" alt="Instalación Bajo Chasis" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Instalación Bajo Chasis</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 5 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img5.jpg"
+          data-category="Inyección GNC"
+          data-title="Lavado Ultrasónico">
+          <img src="./assets/img/galeria/img5.jpg" alt="Lavado Ultrasónico" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Lavado Ultrasónico</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 6 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img6.jpg"
+          data-category="Servicio Oficial"
+          data-title="Laboratorio de inyectores">
+          <img src="./assets/img/galeria/img6.jpg" alt="Mantenimiento Preventivo" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Servicio Oficial</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Laboratorio de inyectores</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 7 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img7.jpg"
+          data-category="Inyección GNC"
+          data-title="Rampa de Inyectores">
+          <img src="./assets/img/galeria/img7.jpg" alt="Rampa de Inyectores" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Rampa de Inyectores</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 8 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img8.jpg"
+          data-category="Inyección GNC"
+          data-title="Carga Externa">
+          <img src="./assets/img/galeria/img8.jpg" alt="Instalación de Carga Externa" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Carga Externa</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+        <!-- Card 9 -->
+        <button 
+          type="button"
+          class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
+          data-src="./assets/img/galeria/img9.jpg"
+          data-category="Inyección GNC"
+          data-title="Diagnóstico en tiempo real de ECU">
+          <img src="./assets/img/galeria/img9.jpg" alt="Diagnóstico en tiempo real de ECU" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
+            <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
+            <h3 class="font-title-sm text-title-sm text-white font-bold">Diagnóstico en tiempo real de ECU</h3>
+          </div>
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 border border-white/20 backdrop-blur-md flex items-center justify-center text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="material-symbols-outlined" style="font-size: 18px;">zoom_in</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+
+      <!-- LIGHTBOX MODAL -->
+      <div id="lightbox-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/90 backdrop-blur-xl p-4 transition-opacity duration-300 opacity-0">
+        <div id="lightbox-overlay" class="absolute inset-0 z-0"></div>
+        
+        <div class="relative z-10 max-w-4xl w-full flex flex-col items-center">
+          <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[75vh] rounded-2xl border border-chrome/15 shadow-2xl object-contain" />
+          
+          <div class="mt-4 text-center">
+            <span id="lightbox-category" class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-1 backdrop-blur-md hidden"></span>
+            <h3 id="lightbox-title" class="text-white font-bold text-lg"></h3>
+          </div>
+
+          <button type="button" id="lightbox-prev" aria-label="Anterior" class="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center hover:bg-amber-400 hover:text-black transition-colors shadow-xl cursor-pointer">
+            <span class="material-symbols-outlined" style="font-size: 28px;">arrow_back</span>
+          </button>
+
+          <button type="button" id="lightbox-next" aria-label="Siguiente" class="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center hover:bg-amber-400 hover:text-black transition-colors shadow-xl cursor-pointer">
+            <span class="material-symbols-outlined" style="font-size: 28px;">arrow_forward</span>
+          </button>
+
+          <button type="button" id="lightbox-close" aria-label="Cerrar" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-amber-400 text-black flex items-center justify-center font-bold hover:bg-amber-300 transition-colors shadow-lg cursor-pointer">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+
+  </section>
+
+
+  <!-- AHORROS -->
+  <section class="py-xl px-margin-desktop bg-surface-container-lowest" id="ahorros">
+    <div class="max-w-7xl mx-auto space-y-xl">
+
+      <!-- Technical Comparison -->
+      <div>
+        <div class="mb-xl text-center">
+          <h2 class=" font-headline-lg text-headline-lg text-on-surface mb-sm font-extrabold">Comparativa Técnica</h2>
+          <p class="text-body-md text-on-surface-variant">Analizamos la eficiencia para que tomes la mejor decisión</p>
+        </div>
+        
+        <div class="relative flex flex-col md:flex-row items-center gap-lg max-w-5xl mx-auto">
+          <!-- COMPARATIVA NAFTA VS GNC -->
+          <div class="flex-1 w-full bg-surface-container-low p-xl rounded-2xl border border-outline-variant/10 text-left hover:border-error/40 hover:shadow-[0_0_25px_rgba(239,68,68,0.15)] group">
+            <div class="flex items-center gap-md mb-lg">
+              <span class="material-symbols-outlined text-on-surface-variant group-hover:text-error transition-colors duration-300" style="font-size: 40px;">local_gas_station</span>
+              <h3 class="text-headline-md text-on-surface">Nafta</h3>
+            </div>
+            <ul class="space-y-md">
+              <li class="flex items-center gap-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-error" style="font-size: 20px;">arrow_upward</span>
+                <span class="font-body-md">Alto costo por litro (Premium)</span>
+              </li>
+              <li class="flex items-center gap-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">speed</span>
+                <span class="font-body-md">Autonomía estándar por tanque</span>
+              </li>
+              <li class="flex items-center gap-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-on-surface-variant" style="font-size: 20px;">oil_barrel</span>
+                <span class="font-body-md">Mantenimiento de motor regular</span>
+              </li>
+            </ul>
+            
+            <!-- Barra de progreso: costo operativo -->
+            <div class="mt-lg pt-lg border-t border-outline-variant/30">
+              <div class="flex justify-between items-baseline mb-sm">
+                <span class="text-label-sm text-on-surface-variant uppercase tracking-wide">Costo operativo</span>
+                <span class="text-title-md font-bold text-error">100% <span class="font-body-md text-on-surface-variant font-normal">Base</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="bento-bar w-full h-full rounded-full bg-error" data-scale="1.0"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VS Badge -->
+          <div class="z-10 bg-primary-container text-on-primary-fixed w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl shadow-xl -my-4 md:my-0 md:-mx-7 border-4 border-surface hover:scale-110 transition-transform cursor-default shrink-0">
+            VS
+          </div>
+
+          <!-- GNC Card -->
+          <div class="spotlight-card gas-card flex-1 w-full bg-surface-container-low card-aura p-xl rounded-2xl text-left shadow-[0_0_20px_rgba(255,215,0,0.1)]">
+            <div class="spotlight-overlay"></div>
+
+            <div class="flex items-center gap-md mb-lg">
+              <span class="material-symbols-outlined text-primary-container" style="font-size: 40px;">gas_meter</span>
+              <h3 class="text-headline-md text-primary-container">GNC</h3>
+            </div>
+            
+            <ul class="space-y-md">
+              <li class="flex items-center gap-sm text-on-surface">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">arrow_downward</span>
+                <span class="font-body-md">Hasta 70% menos de costo p/ m3</span>
+              </li>
+              <li class="flex items-center gap-sm text-on-surface">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">autorenew</span>
+                <span class="font-body-md">Autonomía extendida combinada</span>
+              </li>
+              <li class="flex items-center gap-sm text-on-surface">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 20px;">verified</span>
+                <span class="font-body-md">Menor residuo carbonoso</span>
+              </li>
+            </ul>
+            
+            <!-- Barra de progreso: costo operativo -->
+            <div class="mt-lg pt-lg border-t border-primary-container/20">
+              <div class="flex justify-between items-baseline mb-sm">
+                <span class="text-label-sm text-primary-container uppercase tracking-wide">Costo operativo</span>
+                <span class="text-title-md font-bold text-primary-container">70% <span class="font-body-md text-on-surface-variant font-normal">Ahorro</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="bento-bar w-full h-full rounded-full bg-primary-container" data-scale="0.70"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECCIÓN BENTO GRID DE AUTONOMÍA Y TECNOLOGÍA -->
+      <div class="space-y-lg max-w-5xl mx-auto" id="bento-autonomia">
+
+        <!-- ENCABEZADO -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-sm text-left">
+          <div>
+            <h3 class="text-title-lg text-headline-sm text-on-surface font-bold">Autonomía y Tecnología de 5ta Gen</h3>
+            <p class="font-body-md text-on-surface-variant">Rendimiento estimado por carga completa y tecnología de inyección</p>
+          </div>
+          <!-- Leyenda -->
+          <div class="flex items-center gap-md text-label-sm text-on-surface-variant shrink-0">
+            <span class="flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-on-surface/40"></span> Ciudad</span>
+            <span class="flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span> Ruta</span>
+          </div>
+        </div>
+
+        <!-- BENTO GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+
+          <!-- BENTO 1: TECNOLOGÍA IA -->
+          <div class="group relative overflow-hidden md:col-span-8 bg-surface-container-low p-md sm:p-lg rounded-3xl border border-primary-container/30 flex flex-col justify-between space-y-md shadow-xl hover:-translate-y-1 hover:border-primary-container/60 hover:shadow-2xl hover:shadow-primary-container/10">
+            
+            <div class="absolute inset-0 bg-gradient-to-br from-primary-container/15 via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+            <div class="space-y-xs relative z-10">
+              <div class="inline-flex items-center gap-xs bg-primary-container/15 px-sm py-0.5 rounded-full border border-primary-container/20">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">auto_awesome</span>
+                <span class="font-label-sm text-primary-container uppercase tracking-wider font-bold text-[11px]">Inteligencia Artificial</span>
+              </div>
+              <h4 class="font-title-lg text-headline-xs text-on-surface font-bold group-hover:text-primary-container transition-colors duration-300">5ta Generación Autoregulada</h4>
+              <p class="font-body-sm text-on-surface-variant leading-relaxed">
+                Calibración de mapas de inyección en tiempo real. Garantiza <strong class="text-on-surface font-bold">cero pérdida de potencia</strong> y optimización máxima de gas por km.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-sm pt-xs border-t border-outline-variant/15 relative z-10">
+              <div class="flex items-center gap-xs text-body-sm text-on-surface font-medium group-hover:translate-x-1 transition-transform duration-300">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">check_circle</span>
+                <span>Ajuste milimétrico</span>
+              </div>
+              <div class="flex items-center gap-xs text-body-sm text-on-surface font-medium group-hover:translate-x-1 transition-transform duration-300 delay-75">
+                <span class="material-symbols-outlined text-primary-container" style="font-size: 18px;">check_circle</span>
+                <span>Sin pérdida de pique</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BENTO 2: CILINDRO 60L -->
+          <div class="group relative overflow-hidden md:col-span-4 bg-surface-container-low p-md sm:p-lg rounded-3xl border border-primary-container/40 flex flex-col justify-between space-y-sm shadow-xl hover:-translate-y-1 hover:border-primary-container hover:shadow-2xl hover:shadow-primary-container/10">
+            
+            <div class="absolute inset-0 bg-gradient-to-b from-primary-container/10 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+            <div class="flex justify-between items-start relative z-10">
+              <span class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-fixed font-bold text-title-md flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform duration-300">60L</span>
+              <span class="font-label-sm bg-primary-container/20 text-primary-container px-xs py-0.5 rounded font-bold text-[10px] uppercase border border-primary-container/30">Más Elegido</span>
+            </div>
+
+            <div class="relative z-10">
+              <h4 class="font-title-md text-on-surface font-bold">Cilindro 60L</h4>
+              <p class="font-body-xs text-on-surface-variant">Equilibrio perfecto baúl / alcance.</p>
+            </div>
+
+            <div class="space-y-xs pt-xs relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-on-surface-variant">Ciudad</span>
+                  <span class="font-bold text-on-surface">~120 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-on-surface/50 rounded-full" data-scale="0.48"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-primary-container font-bold">Ruta</span>
+                  <span class="font-bold text-primary-container">~200 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-primary-container rounded-full" data-scale="0.80"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BENTO 3: CILINDRO 40L -->
+          <div class="group relative overflow-hidden md:col-span-4 bg-surface-container-low p-md sm:p-lg rounded-3xl border border-outline-variant/15 flex flex-col justify-between space-y-sm hover:-translate-y-1 hover:border-primary-container/40 hover:shadow-xl">
+            <div class="flex items-center gap-md relative z-10">
+              <span class="w-10 h-10 rounded-xl bg-primary-container/10 text-primary-container font-bold text-title-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">40L</span>
+              <div>
+                <h4 class="font-title-md text-on-surface font-bold">Cilindro 40L</h4>
+                <p class="font-body-xs text-on-surface-variant">Autos chicos / Compactos.</p>
+              </div>
+            </div>
+
+            <div class="space-y-xs pt-xs relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-on-surface-variant">Ciudad</span>
+                  <span class="font-bold text-on-surface">~90 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-on-surface/50 rounded-full" data-scale="0.36"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-primary-container font-bold">Ruta</span>
+                  <span class="font-bold text-primary-container">~150 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-primary-container rounded-full" data-scale="0.60"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BENTO 4: CILINDRO 70L -->
+          <div class="group relative overflow-hidden md:col-span-4 bg-surface-container-low p-md sm:p-lg rounded-3xl border border-outline-variant/15 flex flex-col justify-between space-y-sm hover:-translate-y-1 hover:border-primary-container/40 hover:shadow-xl">
+            <div class="flex items-center gap-md relative z-10">
+              <span class="w-10 h-10 rounded-xl bg-primary-container/10 text-primary-container font-bold text-title-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">70L</span>
+              <div>
+                <h4 class="font-title-md text-on-surface font-bold">Cilindro 70L</h4>
+                <p class="font-body-xs text-on-surface-variant">SUVs y Sedanes grandes.</p>
+              </div>
+            </div>
+
+            <div class="space-y-xs pt-xs relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-on-surface-variant">Ciudad</span>
+                  <span class="font-bold text-on-surface">~150 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-on-surface/50 rounded-full" data-scale="0.60"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-primary-container font-bold">Ruta</span>
+                  <span class="font-bold text-primary-container">~250 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-primary-container rounded-full" data-scale="1.0"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BENTO 5: DOBLE TUBO 2x30L -->
+          <div class="group relative overflow-hidden md:col-span-4 bg-surface-container-low p-md sm:p-lg rounded-3xl border border-outline-variant/15 flex flex-col justify-between space-y-sm hover:-translate-y-1 hover:border-primary-container/40 hover:shadow-xl">
+            <div class="flex items-center gap-md relative z-10">
+              <span class="min-w-[58px] h-10 px-xs rounded-xl bg-primary-container/10 text-primary-container font-bold text-title-md flex items-center justify-center shrink-0 tracking-tighter group-hover:scale-105 transition-transform duration-300">2x30L</span>
+              <div>
+                <h4 class="font-title-md text-on-surface font-bold">Doble Tubo</h4>
+                <p class="font-body-xs text-on-surface-variant">Bajo chasis para camionetas.</p>
+              </div>
+            </div>
+
+            <div class="space-y-xs pt-xs relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-on-surface-variant">Ciudad</span>
+                  <span class="font-bold text-on-surface">~120 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-on-surface/50 rounded-full" data-scale="0.48"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-label-sm mb-1">
+                  <span class="text-primary-container font-bold">Ruta</span>
+                  <span class="font-bold text-primary-container">~200 km</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                  <div class="bento-bar w-full h-full bg-primary-container rounded-full" data-scale="0.80"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+    </div>
+  </section>
+
+
+    <!-- Contacto -->
+  <section class="py-xl px-margin-desktop bg-surface" id="contacto">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Header de Sección -->
+      <div class="text-center mb-xl">
+        <h2 class="font-headline-lg text-headline-lg mb-sm text-on-surface">Contactanos</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Estamos para asesorarte en lo que necesites</p>
+      </div>
+
+      <!-- Tarjetas de Información Superior -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+        
+        <!-- Ubicación -->
+        <div class="border-beam-card-2xl p-lg flex items-start gap-md will-change-transform">
+          <span class="material-symbols-outlined text-primary-container" style="font-size: 32px;">location_on</span>
+          <div>
+            <h4 class="font-title-md text-title-md text-on-surface mb-xs">Ubicación</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">Gral. Guido 1600, Buenos Aires</p>
+          </div>
+        </div>
+
+        <!-- Horarios -->
+        <div class="border-beam-card-2xl p-lg flex items-start gap-md will-change-transform">
+          <span class="material-symbols-outlined text-primary-container" style="font-size: 32px;">schedule</span>
+          <div>
+            <h4 class="font-title-md text-title-md text-on-surface mb-xs">Horarios</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">Lun a Vie: 10:00 - 20:30hs<br />Sáb: 10:00 - 17:00hs</p>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="border-beam-card-2xl p-lg flex items-start gap-md will-change-transform">
+          <span class="material-symbols-outlined text-primary-container" style="font-size: 32px;">call</span>
+          <div>
+            <h4 class="font-title-md text-title-md text-on-surface mb-xs">Teléfono</h4>
+            <p class="font-body-md text-body-md text-on-surface-variant">Local: +54 4220-3097<br />WhatsApp: +54 11 5475-2554</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Grilla Principal: Formulario + Mapa -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+        
+        <!-- FORMULARIO -->
+        <div class="form-border-glow bg-surface-container-low p-8 md:p-10 rounded-2xl flex flex-col justify-between shadow-2xl relative overflow-hidden will-change-transform">
+          
+          <!-- Encabezado del Formulario -->
+          <div class="mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-semibold mb-3">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              Atención Personalizada
+            </div>
+            <h3 class="font-headline-md text-headline-md text-on-surface font-extrabold tracking-tight">GNC CHINGOLO</h3>
+            <p class="text-xs text-on-surface-variant mt-1">Completá el formulario y nos pondremos en contacto a la brevedad.</p>
+          </div>
+
+          <!-- Formulario -->
+          <form id='form' class="space-y-5" name="contacto" method="POST" action="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="43ab0516-44a6-4d57-a0e7-913eb985fa14">
+
+            <!-- Input Nombre -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2" for="name">
+                Nombre Completo
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60" style="font-size: 20px;">person</span>
+                <!-- Input Nombre corregido con transiciones suaves -->
+                  <input 
+                    class="w-full bg-chrome/[0.04] border border-chrome/10 rounded-xl py-3 pl-11 pr-4 text-on-surface text-sm placeholder:text-on-surface-variant/50 focus:border-amber-400 focus:bg-chrome/[0.07] focus:ring-4 focus:ring-amber-400/10 transition-all duration-300 outline-none" 
+                    id="name" 
+                    name="name" 
+                    placeholder="Ej: Juan Pérez" 
+                    type="text"
+                    autocomplete="given-name" 
+                    required 
+                  />
+              </div>
+            </div>
+            
+            <!-- Input Email -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2" for="email">
+                Correo Electrónico
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant/60" style="font-size: 20px;">mail</span>
+                <input 
+                  class="w-full bg-chrome/[0.04] border border-chrome/10 rounded-xl py-3 pl-11 pr-4 text-on-surface text-sm placeholder:text-on-surface-variant/50 focus:border-amber-400 focus:bg-chrome/[0.07] focus:ring-4 focus:ring-amber-400/10 transition-all outline-none" 
+                  id="email" 
+                  name="email" 
+                  placeholder="tu@email.com" 
+                  type="email"
+                  autocomplete="email" 
+                  required 
+                />
+              </div>
+            </div>
+            
+            <!-- Textarea Mensaje -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300/90 mb-2" for="message">
+                Mensaje o Consulta
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-3.5 text-on-surface-variant/60" style="font-size: 20px;">chat</span>
+                <textarea 
+                  class="w-full bg-chrome/[0.04] border border-chrome/10 rounded-xl py-3 pl-11 pr-4 text-on-surface text-sm placeholder:text-on-surface-variant/50 focus:border-amber-400 focus:bg-chrome/[0.07] focus:ring-4 focus:ring-amber-400/10 transition-all outline-none h-28 resize-none" 
+                  id="message" 
+                  name="message" 
+                  placeholder="¿En qué podemos ayudarte? (Instalación, prueba hidráulica, service...)" 
+                  required></textarea>
+              </div>
+            </div>
+            
+            <!-- Botón Submit -->
+            <button 
+              class="w-full mt-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-bold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(255,214,1,0.2)] hover:shadow-[0_0_28px_rgba(255,214,1,0.35)] hover:scale-[1.01] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2" 
+              type="submit">
+              <span>Enviar Consulta</span>
+            </button>
+          </form>
+
+        </div>
+
+        <!-- MAPA INTERACTIVO -->
+        <div class="relative w-full min-h-[420px] rounded-2xl overflow-hidden border border-chrome/10 bg-surface-container-lowest shadow-2xl group transition-all duration-300 hover:border-amber-400/50 hover:shadow-[0_0_35px_rgba(255,214,1,0.2)] will-change-transform">
+          
+          <iframe 
+            title="Ubicación GNC Chingolo" 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d819.9883915718762!2d-58.3810470303586!3d-34.706351095810575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccd2fd3829c21%3A0x3e33cefffa9cfe2f!2sGral.%20Guido%201600%2C%20B1824IHA%20Lan%C3%BAs%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1709584039289!5m2!1ses-419!2sar" 
+            class="absolute inset-0 w-full h-full border-0" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10 pointer-events-none"></div>
+
+          <div class="absolute top-4 right-4 z-10 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-medium text-amber-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Mapa Interactivo
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 md:left-6 md:right-auto z-10 flex flex-col sm:flex-row items-start sm:items-center gap-md p-4 rounded-xl backdrop-blur-xl bg-black/65 border border-white/10 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+            
+            <div class="relative flex items-center justify-center w-10 h-10 rounded-full bg-amber-400/10 text-amber-400 shrink-0">
+              <span class="absolute w-full h-full rounded-full bg-amber-400/20 animate-ping"></span>
+              <span class="material-symbols-outlined relative z-10" style="font-size: 24px;">location_on</span>
+            </div>
+
+            <div class="pr-sm">
+              <h5 class="font-title-md text-title-md font-bold text-white leading-tight">GNC CHINGOLO</h5>
+              <p class="font-body-sm text-body-sm text-white/70">Gral. Guido 1600, Lanús Este</p>
+            </div>
+
+            <a 
+              href="https://maps.google.com/?q=Gral.+Guido+1600,+Lanús,+Buenos+Aires" 
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-xs px-4 py-2 rounded-lg bg-amber-400 text-black font-label-lg text-label-lg font-bold hover:bg-amber-300 hover:scale-105 active:scale-95 transition-all duration-300 shadow-md cursor-pointer ml-auto sm:ml-2"
+            >
+              <span>Cómo llegar</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;">directions</span>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="py-xl px-margin-desktop mb-xl" id="contact-cta">
+    <div class="cta-animated-bg max-w-5xl mx-auto rounded-lg p-xl flex flex-col md:flex-row items-center justify-between gap-lg relative overflow-hidden will-change-transform">
+      
+      <div class="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl pointer-events-none"></div>
+      
+      <div class="z-10 text-center md:text-left">
+        <h2 class="font-headline-lg text-headline-lg text-black mb-xs font-bold">¿Listo para empezar a ahorrar?</h2>
+        <p class="font-title-md text-title-md text-black/80 font-medium">Recibí un presupuesto personalizado en menos de 10 minutos.</p>
+      </div>
+      
+      <div class="flex gap-md z-10">
+        <a href="https://wa.me/5491154752554?text=%C2%A1Hola!%20Quisiera%20cotizar%20la%20instalaci%C3%B3n%20de%20un%20equipo%20de%20GNC%20para%20mi%20veh%C3%ADculo.%20%C2%BFQu%C3%A9%20opciones%20y%20precios%20tienen%20disponibles%3F" rel="noopener noreferrer" target="_blank" class="bg-black text-white px-xl py-md rounded-lg font-bold font-title-md text-title-md hover:scale-105 transition-transform cursor-pointer shadow-xl">
+            Hablar por WhatsApp
+        </a>
+      </div>
+      
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer  -->
+<footer id="site-footer" class="w-full bg-surface-container-lowest border-t border-outline-variant">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter py-xl px-margin-desktop max-w-7xl mx-auto">
+    
+    <!-- Columna 1: Marca y Descripción -->
+    <div class="footer-col-anim col-span-1 md:col-span-1">
+      <div class="inline-flex items-center">
+        <span class="bg-amber-400 text-black font-title-base text-title-base font-extrabold px-3.5 py-1.5 rounded-md shadow-[0_0_12px_rgba(255,214,1,0.4)] hover:bg-amber-300 hover:scale-105 transition-all duration-300 cursor-default">
+          GNC CHINGOLO
+        </span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-sm">
+        Líderes en conversión a GNC de alto rendimiento y mantenimiento preventivo vehicular.
+      </p>
+    </div>
+
+    <!-- Columna 2: Navegación / Empresa -->
+    <div class="footer-col-anim">
+      <h4 class="font-title-md text-title-md text-on-surface font-bold mb-md">Empresa</h4>
+      <ul class="space-y-sm font-body-md text-body-md text-on-surface-variant">
+        <li><a class="hover:text-primary-fixed transition-colors" href="#nosotros">Sobre Nosotros</a></li>
+        <li><a class="hover:text-primary-fixed transition-colors" href="#">Trayectoria</a></li>
+        <li><a class="hover:text-primary-fixed transition-colors" href="#ahorros-prev">Beneficios</a></li>
+      </ul>
+    </div>
+
+    <!-- Columna 3: Información de Contacto -->
+    <div class="footer-col-anim">
+      <h4 class="font-title-md text-title-md text-on-surface font-bold mb-md">Contacto</h4>
+      <ul class="space-y-sm font-body-md text-body-md text-on-surface-variant">
+        <li class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-primary-fixed" style="font-size: 18px;">location_on</span>
+          Gral. Guido 1600, Buenos Aires
+        </li>
+        <li class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-primary-fixed" style="font-size: 18px;">call</span>
+          +54 11 5475-2554
+        </li>
+        <li class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-primary-fixed" style="font-size: 18px;">mail</span>
+          info@gncchingolo.com
+        </li>
+      </ul>
+    </div>
+
+    <!-- Columna 4: Redes Sociales -->
+    <div class="footer-col-anim">
+      <h4 class="font-title-md text-title-md text-on-surface font-bold mb-md">Redes Sociales</h4>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mb-md">
+        Sumate a nuestra comunidad para ver instalaciones y novedades.
+      </p>
+      
+      <!-- Botón Glassmorphism Instagram -->
+      <a 
+        href="https://www.instagram.com/gnc.chingolo/" 
+        target="_blank" 
+        rel="noopener" 
+        aria-label="Instagram GNC Chingolo"
+        class="inline-flex items-center justify-center p-4 rounded-full backdrop-blur-lg border border-pink-500/20 bg-gradient-to-tr from-surface-container-low to-surface-container shadow-lg hover:shadow-2xl hover:shadow-pink-500/30 hover:scale-110 hover:rotate-3 active:scale-95 active:rotate-0 transition-all duration-300 ease-out cursor-pointer hover:border-pink-500/50 hover:bg-gradient-to-tr hover:from-pink-500/20 hover:to-amber-500/10 group relative overflow-hidden"
+      >
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-pink-400/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none"></div>
+        
+        <div class="relative z-10 flex items-center justify-center">
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 448 512" 
+            class="w-6 h-6 fill-current text-pink-500 group-hover:text-pink-400 transition-colors duration-300"
+          >
+            <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+          </svg>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom-anim max-w-7xl mx-auto px-margin-desktop py-md border-t border-outline-variant/30 flex justify-between items-center text-on-surface-variant font-label-lg text-label-lg">
+    <span>© 2026 GNC Chingolo. Todos los derechos reservados.</span>
+    <div class="hidden md:flex gap-md">
+      <span class="material-symbols-outlined opacity-50">verified</span>
+      <span class="material-symbols-outlined opacity-50">shield</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bottom Navigation Bar (Mobile Flotante & Glassmorphic) -->
+<nav id="bottom-nav" class="fixed bottom-3 left-4 right-4 z-50 bg-surface-container-lowest/80 backdrop-blur-xl border border-chrome/10 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex md:hidden p-1.5 transition-all duration-300">
+  
+  <!-- Inicio (Activo) -->
+  <a href="#inicio" data-nav-item class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-amber-400 bg-amber-400/10 font-bold transition-all duration-300 active:scale-90 outline-none focus:outline-none [-webkit-tap-highlight-color:transparent]">
+    <span class="material-symbols-outlined text-[22px] transition-transform duration-300">home</span>
+    <span class="text-[10px] tracking-wide mt-0.5">Inicio</span>
+  </a>
+
+  <!-- Servicios -->
+  <a href="#servicios" data-nav-item class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant/70 active:text-on-surface transition-all duration-300 active:scale-90 outline-none focus:outline-none [-webkit-tap-highlight-color:transparent]">
+    <span class="material-symbols-outlined text-[22px] transition-transform duration-300">build</span>
+    <span class="text-[10px] tracking-wide mt-0.5">Servicios</span>
+  </a>
+
+  <!-- Galería -->
+  <a href="#galeria" data-nav-item class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant/70 active:text-on-surface transition-all duration-300 active:scale-90 outline-none focus:outline-none [-webkit-tap-highlight-color:transparent]">
+    <span class="material-symbols-outlined text-[22px] transition-transform duration-300">photo_library</span>
+    <span class="text-[10px] tracking-wide mt-0.5">Galería</span>
+  </a>
+
+  <!-- Ahorros -->
+  <a href="#ahorros" data-nav-item class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant/70 active:text-on-surface transition-all duration-300 active:scale-90 outline-none focus:outline-none [-webkit-tap-highlight-color:transparent]">
+    <span class="material-symbols-outlined text-[22px] transition-transform duration-300">savings</span>
+    <span class="text-[10px] tracking-wide mt-0.5">Ahorros</span>
+  </a>
+
+  <!-- Contacto -->
+  <a href="#contacto" data-nav-item class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant/70 active:text-on-surface transition-all duration-300 active:scale-90 outline-none focus:outline-none [-webkit-tap-highlight-color:transparent]">
+    <span class="material-symbols-outlined text-[22px] transition-transform duration-300">call</span>
+    <span class="text-[10px] tracking-wide mt-0.5">Contacto</span>
+  </a>
+
+</nav>
+
+<!-- MODAL DE CONFIRMACIÓN DE ENVÍO DEL FORMULARIO -->
+<div id="form-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4">
+  <div id="form-modal-overlay" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+  <div id="form-modal-card" class="relative z-10 w-full max-w-md bg-surface-container-low border border-chrome/10 rounded-2xl shadow-2xl p-8 text-center">
+    <button type="button" id="form-modal-close" aria-label="Cerrar" class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">
+      <span class="material-symbols-outlined" style="font-size: 22px;">close</span>
+    </button>
+
+    <div id="form-modal-icon-wrap" class="w-14 h-14 mx-auto rounded-full bg-primary-container/15 flex items-center justify-center mb-md">
+      <span id="form-modal-icon" class="material-symbols-outlined text-primary-container" style="font-size: 30px;">check_circle</span>
+    </div>
+
+    <h3 id="form-modal-title" class="font-headline-sm text-headline-sm text-on-surface font-extrabold mb-xs">¡Mensaje enviado!</h3>
+    <p id="form-modal-message" class="text-sm text-on-surface-variant leading-relaxed mb-lg">
+      Gracias por tu consulta. Nos pondremos en contacto a la brevedad.
+    </p>
+
+    <button type="button" id="form-modal-ok" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-bold py-3 px-6 rounded-xl transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] cursor-pointer">
+      Entendido
+    </button>
+  </div>
+</div>
+
+<!-- El orden importa: nav  main.js los inicializa al final -->
+<script src="./js/nav.js" defer></script>
+<script src="./js/animations.js" defer></script>
+<script src="./js/main.js" defer></script>
+
+</body>
+</html>
