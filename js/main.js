@@ -3,7 +3,6 @@
    Punto de entrada general: espera a que el DOM
    esté listo y llama a los inits de cada módulo.
    ============================================ */
-
 document.querySelectorAll('.spotlight-card').forEach((card) => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();

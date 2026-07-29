@@ -22,6 +22,11 @@
    el JSON original del Material Theme Builder con el esquema claro,
    pasámelo y ajusto los valores exactos.
    ============================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   /* --- Tema CLARO (valores por defecto de :root) --- */
   --color-background: 255 255 255;
