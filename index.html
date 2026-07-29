@@ -61,7 +61,7 @@
 
 <body class="selection:bg-primary-container selection:text-on-primary-container bg-background  md:pb-0">
 
-<!-- Navbar: se oculta al bajar y reaparece al subir (ver nav.js) -->
+
 <nav id="main-nav" class="fixed top-0 w-full z-50 bg-background/70 border-b border-chrome/5 transition-all duration-300 ease-in-out">
   
   <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
@@ -120,10 +120,10 @@
       decoding="sync"
       alt="Estación de GNC moderna" 
       class="absolute inset-0 w-full h-full object-cover object-center opacity-85" 
-      src="./assets/img/hero.webp" 
+      srcset="./assets/img/hero.webp" 
     />
     
-      <div class="absolute inset-0 bg-black/50 backdrop-brightness-90"></div>
+      <div class="absolute inset-0 bg-black/50"></div>
 
       <!-- CAPA 2: Transición fluida al fondo de la página (Soporta Tema Claro y Oscuro) -->
       <div class="absolute inset-0 bg-gradient-to-t from-[rgb(var(--color-background))] via-[rgb(var(--color-background)/0.1)] via-0% to-transparent"></div>
@@ -337,6 +337,7 @@
                 <!-- Contenedor interno que encapsula el bordes redondeados y el zoom -->
                 <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-chrome/10 bg-surface-container-lowest z-10">
                   <img 
+                    decoding="async"
                     alt="Inyección GNC" 
                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
                     src="./assets/img/inyeccion.jpg" 
@@ -451,6 +452,7 @@
                 <!-- Contenedor interno con overflow-hidden -->
                 <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-chrome/10 bg-surface-container-lowest z-10">
                   <img 
+                    decoding="async"
                     alt="Refrigeración Automotriz" 
                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
                     src="./assets/img/refrigeracion.jpg" 
