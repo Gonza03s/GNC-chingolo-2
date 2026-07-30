@@ -4,6 +4,16 @@
 gsap.registerPlugin(ScrollTrigger);
 gsap.config({ force3D: true });
 
+// Evita que ScrollTrigger recalcule todas las posiciones cuando la barra de navegación
+// móvil (Chrome/Safari) se oculta/muestra al hacer scroll.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+// -------------------------------------------------------------
+// Detección de mobile y "reduced motion"
+// -------------------------------------------------------------
+const isMobileViewport = () => window.matchMedia("(max-width: 767px)").matches;
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // -------------------------------------------------------------
 // HELPER: Configuración de ScrollReveal Sincronizado
 // -------------------------------------------------------------
@@ -11,16 +21,30 @@ const setupScrollReveal = (selector, options = {}) => {
   const elements = gsap.utils.toArray(selector);
   if (!elements.length) return;
 
-  const yVal = options.y ?? 20;
-  const xVal = options.x ?? 0; // NEW: desplazamiento lateral inicial (deslizamiento suave desde la izquierda/derecha)
+  const isMobile = isMobileViewport();
+
+  // OPTIMIZACIÓN OPCIÓN 2:
+  // Reducimos el recorrido vertical (y) y lateral (x) en móviles a un máximo de 8px-10px.
+  // Esto mantiene la animación fluida en el hilo de composición de la GPU sin tirones durante el scroll.
+  const rawY = options.y ?? 20;
+  const rawX = options.x ?? 0;
+  const yVal = isMobile ? Math.min(rawY, 10) : rawY;
+  const xVal = isMobile
+    ? (rawX < 0 ? Math.max(rawX, -10) : Math.min(rawX, 10))
+    : rawX;
+
   const scaleVal = options.scale ?? 1;
   const durationVal = options.duration || 0.45;
   const easeVal = options.ease || "power2.out";
   const startVal = options.start || "top 90%";
-  // NEW: px de desenfoque inicial para el efecto "blur reveal". 0/undefined = sin blur (comportamiento previo intacto)
-  const blurVal = options.blur ?? 0;
-  // NEW: si es false, el elemento NO anima autoAlpha (solo posición/escala/blur). Útil para contenedores
-  // cuyos hijos ya tienen su propio fade-in individual, evitando que dos opacidades se multipliquen entre sí.
+
+  const requestedBlur = options.blur ?? 0;
+  const blurVal = prefersReducedMotion()
+    ? 0
+    : (requestedBlur && isMobile
+        ? Math.min(requestedBlur, Math.round(requestedBlur / 2))
+        : requestedBlur);
+
   const fadeVal = options.fade ?? true;
 
   // Pre-configuración de visibilidad inicial
@@ -34,19 +58,17 @@ const setupScrollReveal = (selector, options = {}) => {
   if (blurVal) initialState.filter = `blur(${blurVal}px)`;
   gsap.set(elements, initialState);
 
-  // Estado final de la animación (agrega filter: blur(0) solo si se pidió blur)
+  // Estado final de la animación
   const toState = {
     y: 0,
     x: 0,
     scale: 1,
-    duration: blurVal ? Math.max(durationVal, 0.6) : durationVal,
+    duration: blurVal ? Math.max(durationVal, 0.4) : durationVal,
     ease: easeVal,
   };
   if (fadeVal) toState.autoAlpha = 1;
   if (blurVal) toState.filter = "blur(0px)";
 
-  // Limpiamos 'willChange' (y 'filter' si se usó blur) para no dejar un inline-style
-  // residual que compita con las transiciones CSS del hover (:hover ya define su propia transition-property)
   const safeClearProps = blurVal ? "willChange,filter" : "willChange";
 
   if (options.stagger) {
@@ -251,7 +273,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (heroAnims.length) {
-      gsap.set(heroAnims, { y: 20, autoAlpha: 0 });
+      const isMobile = isMobileViewport();
+      gsap.set(heroAnims, { y: isMobile ? 10 : 20, autoAlpha: 0 });
       heroTl.to(
         heroAnims,
         {
@@ -269,10 +292,8 @@ document.addEventListener("DOMContentLoaded", () => {
     setupScrollReveal("#ahorros-prev .beneficios-anim", { stagger: true, y: 20 });
 
     // -- SOBRE NOSOTROS --
-    // Badge, título y párrafo: reveal normal (fade + slide), sin blur.
     setupScrollReveal("#nosotros-text-col .nosotros-anim:not(li)", { stagger: true });
-    // Lista de puntos fuertes (los <li>): blur-reveal + deslizamiento lateral suave desde la izquierda (sin salto vertical).
-    setupScrollReveal("#nosotros-text-col li.nosotros-anim", { stagger: 0.10, blur: 8, y: 0, x: -22 });
+    setupScrollReveal("#nosotros-text-col li.nosotros-anim", { stagger: 0.08, blur: 8, duration: 0.45, y: 0, x: -18 });
     setupScrollReveal("#nosotros-img-col", { y: 25 });
 
     // CONTADOR NOSOTROS
@@ -307,7 +328,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // -- AHORROS & COMPARATIVA --
     setupScrollReveal("#ahorros .text-center", { y: 15 });
-    // Revelado específico de tarjetas de comparativa evitando colisiones
     setupScrollReveal("#ahorros .spotlight-card, #ahorros .group", { stagger: 0.12, y: 25 });
 
     // -- BARRAS DE PROGRESO (Bento & Comparativa) --
@@ -323,7 +343,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const bars = card.querySelectorAll(".bento-bar");
       if (!bars.length) return;
 
-      // Animación en ancho dinámico
       gsap.fromTo(bars, 
         { width: "0%" },
         {
@@ -372,7 +391,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setupScrollReveal("#contact-cta .cta-animated-bg", { y: 20, scale: 0.98, start: "top 90%" });
 
     // -- FOOTER --
-    // Columnas con stagger sutil (fade + leve subida); la barra de copyright entra un instante después, más lenta.
     setupScrollReveal("#site-footer .footer-col-anim", { stagger: 0.1, y: 18, start: "top 95%" });
     setupScrollReveal("#site-footer .footer-bottom-anim", { y: 10, duration: 0.5, start: "top 98%" });
 

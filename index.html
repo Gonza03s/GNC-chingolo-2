@@ -33,7 +33,6 @@
   <!-- 3. Estilos locales de tu proyecto -->
    <!-- Tailwind v3 (CDN) - NO cambiar a @tailwindcss/browser@4, la config de abajo no es compatible con v4 -->
   <link rel="stylesheet" href="./css/output.css">
-  <link rel="stylesheet" href="./css/styles.css"/>
 
   <!-- Script anti-flash para modo oscuro -->
   <script>
@@ -67,7 +66,7 @@
   <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
     
     <a href="#inicio" class="inline-flex items-center tracking-wider group cursor-pointer">
-      <span class="bg-amber-400 text-black font-title-base text-title-base font-extrabold px-3.5 py-1.5 rounded-md shadow-[0_0_12px_rgba(255,214,1,0.4)] group-hover:bg-amber-300 group-hover:scale-105 transition-all duration-300">
+      <span class="bg-amber-400 text-black font-title-base text-title-base font-extrabold px-2.5 md:px-3.5 py-1.5 rounded-md shadow-[0_0_12px_rgba(255,214,1,0.4)] group-hover:bg-amber-300 group-hover:scale-105 transition-all duration-300">
         GNC CHINGOLO
       </span>
     </a>
@@ -84,21 +83,21 @@
     <!-- BOTÓN COTIZAR + TOGGLE DE TEMA -->
     <div class="flex items-center gap-sm md:gap-md">
 
-      <!-- Toggle Claro/Oscuro -->
-      <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Cambiar entre modo claro y oscuro"
-        aria-pressed="true"
-        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-chrome/[0.05] border border-chrome/10 text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300 cursor-pointer shrink-0"
-      >
-        <span id="theme-toggle-icon" class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
-      </button>
+        <!-- Toggle Claro/Oscuro (Súper prominente) -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Cambiar entre modo claro y oscuro"
+          aria-pressed="true"
+          class="inline-flex items-center justify-center w-10 h-10  rounded-full bg-chrome/[0.05] border border-chrome/10 text-on-surface-variant hover:text-on-surface hover:bg-chrome/10 transition-all duration-300 cursor-pointer shrink-0"
+        >
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-[24px] md:text-[30px]">dark_mode</span>
+        </button>
 
       <a href="https://wa.me/5491154752554?text=%C2%A1Hola!%20Quisiera%20cotizar%20la%20instalaci%C3%B3n%20de%20un%20equipo%20de%20GNC%20para%20mi%20veh%C3%ADculo.%20%C2%BFQu%C3%A9%20opciones%20y%20precios%20tienen%20disponibles%3F" rel="noopener noreferrer" target="_blank" class="relative group inline-flex items-center justify-center">
         <!-- Glow pulsante detrás -->
         <span class="absolute inset-0 rounded-full bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        <button class="relative bg-primary-container text-on-primary-fixed px-lg md:px-xl py-2 rounded-full font-label-lg text-label-lg font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-amber-500/20 cursor-pointer">
+        <button class="relative bg-primary-container text-on-primary-fixed px-4 md:px-xl py-2 rounded-full font-label-lg text-label-lg font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-amber-500/20 cursor-pointer">
           Cotizar
         </button>
       </a>
@@ -110,63 +109,62 @@
 
 <main class="pt-20">
 
-    <!-- Hero Section -->
-  <section class="relative overflow-hidden min-h-[90vh] flex flex-col justify-center items-center pt-32 pb-20 text-center" id="inicio">
+<!-- Hero Section -->
+<section class="relative overflow-hidden min-h-[70vh] md:min-h-[90vh] flex flex-col justify-center items-center pt-20 pb-12 md:pt-32 md:pb-20 text-center" id="inicio">
+  
+  <!-- Imagen de fondo -->
+  <img 
+    id="hero-bg"
+    fetchpriority="high"
+    decoding="sync"
+    alt="Estación de GNC moderna" 
+    class="absolute inset-0 w-full h-full object-cover object-center opacity-85" 
+    srcset="./assets/img/hero.webp" 
+  />
+  
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- CAPA 2: Transición fluida al fondo de la página -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[rgb(var(--color-background))] via-[rgb(var(--color-background)/0.1)] via-0% to-transparent"></div>
+
+  <!-- Contenedor relativo -->
+  <div class="relative z-10 max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop w-full flex flex-col items-center">
     
-    <!-- Imagen de fondo -->
-    <img 
-      id="hero-bg"
-      fetchpriority="high"
-      decoding="sync"
-      alt="Estación de GNC moderna" 
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-85" 
-      srcset="./assets/img/hero.webp" 
-    />
-    
-      <div class="absolute inset-0 bg-black/50"></div>
-
-      <!-- CAPA 2: Transición fluida al fondo de la página (Soporta Tema Claro y Oscuro) -->
-      <div class="absolute inset-0 bg-gradient-to-t from-[rgb(var(--color-background))] via-[rgb(var(--color-background)/0.1)] via-0% to-transparent"></div>
-
-    <!-- Contenedor relativo -->
-    <div class="relative z-10 max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop w-full flex flex-col items-center">
-      
-      <!-- Badge indicador -->
-      <div class="hero-anim inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-amber-400/30 backdrop-blur-md mb-md shadow-[0_0_15px_rgba(255,214,1,0.15)]">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="font-label-lg text-label-lg font-bold text-amber-300">
-          Tecnología Italiana de 5ta Generación
-        </span>
-      </div>
-
-      <!-- Título Principal -->
-      <h1 class="hero-anim font-display-lg text-display-lg leading-tight mb-md text-white font-extrabold max-w-3xl drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)]">
-        Maximizá tu ahorro con <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,214,1,0.3)]">GNC de alta tecnología</span>
-      </h1>
-
-      <!-- Párrafo -->
-      <p class="hero-anim font-body-lg text-body-lg text-white/80 mb-xl max-w-2xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-        Conversión de alta precisión bajo estándares de alto rendimiento. Calidad de fábrica y la máxima autonomía para tu vehículo.
-      </p>
-
-      <!-- Botones de Acción (Se quitó el mb-16 para no romper la simetría) -->
-      <div class="hero-anim flex flex-wrap items-center justify-center gap-md">
-        <a href="https://wa.me/5491154752554?text=%C2%A1Hola!%20Quisiera%20cotizar%20la%20instalaci%C3%B3n%20de%20un%20equipo%20de%20GNC%20para%20mi%20veh%C3%ADculo.%20%C2%BFQu%C3%A9%20opciones%20y%20precios%20tienen%20disponibles%3F" rel="noopener noreferrer" target="_blank" class="group relative inline-flex items-center justify-center bg-amber-400 text-black px-xl py-md rounded-xl font-title-md text-title-md font-bold overflow-hidden cursor-pointer transition-all duration-300 hover:bg-amber-300 hover:scale-105 shadow-[0_0_20px_rgba(255,214,1,0.25)] hover:shadow-[0_0_30px_rgba(255,214,1,0.4)]">
-          <span class="relative z-10 flex items-center gap-2">
-            Cotizá tu equipo
-            <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
-          </span>
-        </a>
-
-        <a href="#servicios" class="inline-flex items-center gap-2 px-xl py-md rounded-xl font-title-md text-title-md font-medium text-white bg-black/50 border border-white/20 backdrop-blur-md hover:bg-white/10 hover:border-white/30 transition-all duration-300">
-          Ver Servicios
-        </a>
-      </div>
-
+    <!-- Badge indicador -->
+    <div class="hero-anim inline-flex items-center gap-1.5 px-3 py-1 md:gap-2 md:px-4 md:py-1.5 rounded-full bg-black/60 border border-amber-400/30 backdrop-blur-md mb-sm md:mb-md shadow-[0_0_15px_rgba(255,214,1,0.15)]">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+      <span class="font-label-lg text-label-lg font-bold text-amber-300 text-center">
+        Tecnología Italiana de 5ta Generación
+      </span>
     </div>
 
+    <!-- Título Principal -->
+    <h1 class="hero-anim font-headline-lg-mobile text-headline-lg-mobile sm:font-headline-lg sm:text-headline-lg md:font-display-lg md:text-display-lg mb-sm md:mb-md text-white font-extrabold max-w-[92%] sm:max-w-xl md:max-w-3xl drop-shadow-[0_4px_10px_rgba(0,0,0,0.7)]">
+      Maximizá tu ahorro con <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,214,1,0.3)]">GNC de alta tecnología</span>
+    </h1>
 
-  </section>
+    <!-- Párrafo -->
+    <p class="hero-anim font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-white/80 mb-md md:mb-xl max-w-[90%] sm:max-w-md md:max-w-2xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+      Conversión de alta precisión bajo estándares de alto rendimiento. Calidad de fábrica y la máxima autonomía para tu vehículo.
+    </p>
+
+    <!-- Botones de Acción -->
+    <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-sm md:gap-md w-full sm:w-auto">
+      <a href="https://wa.me/5491154752554?text=%C2%A1Hola!%20Quisiera%20cotizar%20la%20instalaci%C3%B3n%20de%20un%20equipo%20de%20GNC%20para%20mi%20veh%C3%ADculo.%20%C2%BFQu%C3%A9%20opciones%20y%20precios%20tienen%20disponibles%3F" rel="noopener noreferrer" target="_blank" class="group relative inline-flex items-center justify-center bg-amber-400 text-black px-lg py-sm md:px-xl md:py-md rounded-xl font-title-sm text-title-sm sm:font-title-md sm:text-title-md font-bold overflow-hidden cursor-pointer transition-all duration-300 hover:bg-amber-300 hover:scale-105 shadow-[0_0_20px_rgba(255,214,1,0.25)] hover:shadow-[0_0_30px_rgba(255,214,1,0.4)] w-full sm:w-auto">
+        <span class="relative z-10 flex items-center gap-2">
+          Cotizá tu equipo
+          <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+        </span>
+      </a>
+
+      <a href="#servicios" class="inline-flex items-center justify-center gap-2 px-lg py-sm md:px-xl md:py-md rounded-xl font-title-sm text-title-sm sm:font-title-md sm:text-title-md font-medium text-white bg-black/50 border border-white/20 backdrop-blur-md hover:bg-white/10 hover:border-white/30 transition-all duration-300 w-full sm:w-auto">
+        Ver Servicios
+      </a>
+    </div>
+
+  </div>
+
+</section>
 
     <!-- Beneficios (Bento Style) -->
   <section class="py-xl px-margin-desktop bg-surface-container-lowest" id="ahorros-prev">
@@ -536,11 +534,11 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] sm:col-span-2 sm:row-span-2 shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img1.jpg"
+          data-src="./assets/img/galeria/img1.webp"
           data-category="Inyección GNC"
           data-title="Montaje de Cilindro 60LTS"
           data-description="Máxima autonomía optimizada para viajes largos.">
-          <img src="./assets/img/galeria/img1.jpg" alt="Instalación de Equipo de 5ta Gen" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img1.webp" alt="Instalación de Equipo de 5ta Gen" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-lg">
             <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
               <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold mb-2 backdrop-blur-md">Inyección GNC</span>
@@ -557,10 +555,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img2.jpg"
+          data-src="./assets/img/galeria/img2.webp"
           data-category="Diagnóstico"
           data-title="Scanner Electrónico">
-          <img src="./assets/img/galeria/img2.jpg" alt="Diagnóstico Computarizado" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img2.webp" alt="Diagnóstico Computarizado" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Diagnóstico</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Scanner Electrónico</h3>
@@ -574,10 +572,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img3.jpg"
+          data-src="./assets/img/galeria/img3.webp"
           data-category="Mantenimiento"
           data-title="Prueba Hidráulica">
-          <img src="./assets/img/galeria/img3.jpg" alt="Prueba Hidráulica" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img3.webp" alt="Prueba Hidráulica" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Mantenimiento</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Prueba Hidráulica</h3>
@@ -591,10 +589,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img4.jpg"
+          data-src="./assets/img/galeria/img4.webp"
           data-category="Inyección GNC"
           data-title="Instalación Bajo Chasis">
-          <img src="./assets/img/galeria/img4.jpg" alt="Instalación Bajo Chasis" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img4.webp" alt="Instalación Bajo Chasis" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Instalación Bajo Chasis</h3>
@@ -608,10 +606,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img5.jpg"
+          data-src="./assets/img/galeria/img5.webp"
           data-category="Inyección GNC"
           data-title="Lavado Ultrasónico">
-          <img src="./assets/img/galeria/img5.jpg" alt="Lavado Ultrasónico" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img5.webp" alt="Lavado Ultrasónico" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Lavado Ultrasónico</h3>
@@ -625,10 +623,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img6.jpg"
+          data-src="./assets/img/galeria/img6.webp"
           data-category="Servicio Oficial"
           data-title="Laboratorio de inyectores">
-          <img src="./assets/img/galeria/img6.jpg" alt="Mantenimiento Preventivo" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img6.webp" alt="Mantenimiento Preventivo" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Servicio Oficial</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Laboratorio de inyectores</h3>
@@ -642,10 +640,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img7.jpg"
+          data-src="./assets/img/galeria/img7.webp"
           data-category="Inyección GNC"
           data-title="Rampa de Inyectores">
-          <img src="./assets/img/galeria/img7.jpg" alt="Rampa de Inyectores" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img7.webp" alt="Rampa de Inyectores" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Rampa de Inyectores</h3>
@@ -659,10 +657,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img8.jpg"
+          data-src="./assets/img/galeria/img8.webp"
           data-category="Inyección GNC"
           data-title="Carga Externa">
-          <img src="./assets/img/galeria/img8.jpg" alt="Instalación de Carga Externa" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img8.webp" alt="Instalación de Carga Externa" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Carga Externa</h3>
@@ -676,10 +674,10 @@
         <button 
           type="button"
           class="gallery-item group relative overflow-hidden rounded-2xl border border-chrome/10 bg-chrome/[0.02] shadow-xl text-left cursor-pointer w-full"
-          data-src="./assets/img/galeria/img9.jpg"
+          data-src="./assets/img/galeria/img9.webp"
           data-category="Inyección GNC"
           data-title="Diagnóstico en tiempo real de ECU">
-          <img src="./assets/img/galeria/img9.jpg" alt="Diagnóstico en tiempo real de ECU" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+          <img src="./assets/img/galeria/img9.webp" alt="Diagnóstico en tiempo real de ECU" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-md">
             <span class="text-xs text-amber-300 font-semibold mb-0.5">Inyección GNC</span>
             <h3 class="font-title-sm text-title-sm text-white font-bold">Diagnóstico en tiempo real de ECU</h3>
@@ -1237,7 +1235,7 @@
         </li>
         <li class="flex items-center gap-xs">
           <span class="material-symbols-outlined text-primary-fixed" style="font-size: 18px;">mail</span>
-          info@gncchingolo.com
+          gnc.chingolo@hotmail.com
         </li>
       </ul>
     </div>

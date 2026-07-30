@@ -507,6 +507,15 @@ nav {
   will-change: transform, opacity;
 }
 
+/* La lista de "Sobre Nosotros" anima filter:blur() además de transform/opacity,
+   que es la propiedad más cara de las tres. backface-visibility:hidden empuja
+   más firmemente al navegador a promocionar el elemento a su propia capa de
+   composición en mobile, donde will-change solo a veces no alcanza. */
+#nosotros-text-col li.nosotros-anim {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 
 
 
